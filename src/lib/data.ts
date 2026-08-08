@@ -1,5 +1,125 @@
 export const projects = [
   {
+    id: "ledge",
+    title: "Ledge",
+    description:
+      "Per-app volume mixer for macOS, anchored in a notch-hover UI. Real per-application attenuation via Core Audio process taps (no virtual driver, no reboot) — forked from boring.notch and merged with a from-scratch mixer engine. Persists managed apps across relaunches and output-device switches.",
+    tags: ["Swift", "SwiftUI", "Core Audio", "macOS"],
+    github: "https://github.com/lsuryatej/ledge",
+    live: null,
+    featured: true,
+    type: "macos",
+    status: "in-progress",
+  },
+  {
+    id: "civicsignal",
+    title: "CivicSignal",
+    description:
+      "Ask questions about city council meetings and get cited, timestamped answers. Whisper transcription and speaker diarization feed a hybrid dense + keyword retrieval system; extracted votes are cross-checked against the city's own published minutes before an answer ships. Runs entirely local, no paid APIs.",
+    tags: ["Python", "LangGraph", "pgvector", "Whisper", "RAG"],
+    github: null,
+    live: null,
+    featured: true,
+    type: "ai",
+    status: "in-progress",
+  },
+  {
+    id: "kerb",
+    title: "Kerb",
+    description:
+      "Multimodal trust scoring for venue listings: photos, an ambient audio clip, and metadata combine into a calibrated authenticity probability, flagging stock-photo reuse, AI-generated interiors, and description mismatches. Built as a structured way to close specific ML interview gaps — audio models, CLIP embeddings, and ANN indexing are covered; the fusion and serving layers are next.",
+    tags: ["Python", "CLIP", "LightGBM", "Audio ML"],
+    github: "https://github.com/lsuryatej/kerb",
+    live: null,
+    featured: false,
+    type: "ml",
+    status: "research",
+  },
+  {
+    id: "flowstate",
+    title: "flowstate",
+    description:
+      "Desktop companion for Claude Code sessions, built for ADHD brains: carries the executive-function load of tracking what's next and where you left off, and catches tangents without breaking the thread.",
+    tags: ["Tauri", "React", "TypeScript"],
+    github: "https://github.com/lsuryatej/flowstate",
+    live: null,
+    featured: false,
+    type: "tool",
+    status: "in-progress",
+  },
+  {
+    id: "pixelcat",
+    title: "PixelCat",
+    description:
+      "A tiny pixel-art cat that lives at the bottom of your screen — breathes, blinks, walks, purrs when petted, and meows when your AI agent finishes a task. SwiftUI + AppKit, zero dependencies. Tagged v1.0 and shipped as a signed download.",
+    tags: ["Swift", "SwiftUI", "AppKit", "macOS"],
+    github: "https://github.com/lsuryatej/PixelCat",
+    live: "https://github.com/lsuryatej/PixelCat/releases/latest",
+    featured: true,
+    type: "macos",
+    status: "shipped",
+  },
+  {
+    id: "reel-reminder",
+    title: "Reel Reminder",
+    description:
+      "Share an Instagram Reel, pick a time, get notified when it matters. A Share Extension intercepts Instagram's share sheet; SwiftData and App Groups keep everything on-device — no accounts, no server.",
+    tags: ["Swift", "SwiftUI", "SwiftData", "iOS"],
+    github: "https://github.com/lsuryatej/reelminder",
+    live: null,
+    featured: false,
+    type: "ios",
+    status: "in-progress",
+  },
+  {
+    id: "context-aware-retrieval-engine",
+    title: "Context-Aware Retrieval Engine",
+    description:
+      "Local RAG pipeline comparing raw vector search against query-expansion-enhanced retrieval on a distributed-systems corpus. Sentence-aware chunking, FAISS cosine search, and a benchmark harness quantify the lift from the enhanced strategy rather than asserting it.",
+    tags: ["Python", "FAISS", "RAG", "Embeddings"],
+    github: "https://github.com/lsuryatej/context-aware-retrieval-engine",
+    live: null,
+    featured: true,
+    type: "ai",
+    status: "shipped",
+  },
+  {
+    id: "spectrablecare",
+    title: "Spectrable",
+    description:
+      "Product site for a healthcare startup, taken from redesign brief to delivered client site: Next.js, App Store and Play Store links, brand rewrite from an earlier working name to Spectrable Inc.",
+    tags: ["Next.js", "TypeScript", "Client Work"],
+    github: "https://github.com/lsuryatej/spectrablecare",
+    live: "https://spectrablecare.vercel.app",
+    featured: false,
+    type: "creative",
+    status: "shipped",
+  },
+  {
+    id: "gummychums",
+    title: "Gummy Chums",
+    description:
+      "Brand and marketing site concept for a gummy-candy line — flavor showcase, animated hero, scroll-driven brand story. A design/frontend exercise, not a client build.",
+    tags: ["Next.js", "TypeScript", "Framer Motion"],
+    github: null,
+    live: null,
+    featured: false,
+    type: "creative",
+    status: "research",
+  },
+  {
+    id: "willowmere",
+    title: "Willowmere",
+    description:
+      "A tiny two-player cozy co-op world, built for fun: no combat, no timers, just light coordination — rowing a boat together, sharing an umbrella in the rain, launching a partner onto a floating island. Procedural chibi characters and scenery, zero external art assets, Three.js + WebSocket rooms.",
+    tags: ["TypeScript", "Three.js", "WebSockets", "Game"],
+    github: "https://github.com/lsuryatej/willowmere",
+    live: null,
+    featured: false,
+    type: "game",
+    status: "in-progress",
+  },
+  {
     id: "late-delivery-prediction",
     title: "Late Delivery Prediction",
     description:
@@ -9,6 +129,7 @@ export const projects = [
     live: null,
     featured: true,
     type: "ml",
+    status: "shipped",
   },
   {
     id: "task-environment-builder",
@@ -18,8 +139,9 @@ export const projects = [
     tags: ["Docker", "Python", "AI", "Automation"],
     github: null,
     live: null,
-    featured: true,
+    featured: false,
     type: "tool",
+    status: "shipped",
   },
   {
     id: "mcp-skill-router",
@@ -29,8 +151,9 @@ export const projects = [
     tags: ["MCP", "Claude", "Agent Tooling", "TypeScript"],
     github: null,
     live: null,
-    featured: true,
+    featured: false,
     type: "tool",
+    status: "shipped",
   },
   {
     id: "pre-market-legal-briefing",
@@ -40,8 +163,9 @@ export const projects = [
     tags: ["Python", "Finance", "Automation", "Data"],
     github: null,
     live: null,
-    featured: true,
+    featured: false,
     type: "tool",
+    status: "shipped",
   },
   {
     id: "market-etl",
@@ -51,8 +175,9 @@ export const projects = [
     tags: ["Python", "ETL", "Jupyter", "Data Engineering"],
     github: "https://github.com/lsuryatej/market-etl",
     live: null,
-    featured: true,
+    featured: false,
     type: "data",
+    status: "shipped",
   },
   {
     id: "mac-healthkit",
@@ -62,8 +187,9 @@ export const projects = [
     tags: ["Bash", "macOS", "launchd", "System Diagnostics"],
     github: "https://github.com/lsuryatej/mac-healthkit",
     live: null,
-    featured: true,
+    featured: false,
     type: "tool",
+    status: "shipped",
   },
   {
     id: "brahmi-antigravity",
@@ -75,6 +201,19 @@ export const projects = [
     live: "https://wearbrahmi.com",
     featured: true,
     type: "creative",
+    status: "shipped",
+  },
+  {
+    id: "desire-hiresign",
+    title: "DesignHire",
+    description:
+      "Swipe-based marketplace API connecting designers with hirers: JWT auth, role-based access, presigned-URL uploads, real-time match/chat. Not yet complete — foundation and auth sprints are done, matching and chat are still in progress.",
+    tags: ["Python", "FastAPI", "PostgreSQL"],
+    github: "https://github.com/lsuryatej/desire-hiresign",
+    live: null,
+    featured: false,
+    type: "tool",
+    status: "in-progress",
   },
 ];
 
@@ -167,6 +306,16 @@ export const skills = {
     "Claude Skills",
     "Agent Tooling",
     "LangChain",
+    "LangGraph",
+    "RAG",
+    "pgvector",
+  ],
+  "Native & Systems": [
+    "Swift",
+    "SwiftUI",
+    "Core Audio",
+    "Whisper",
+    "Three.js",
   ],
 };
 
@@ -179,5 +328,5 @@ export const personal = {
   linkedin: "https://www.linkedin.com/in/suryatej-l/",
   available: true,
   tagline: "I build intelligent systems. Occasionally, creative ones.",
-  bio: "ML Engineer at Lloyds Technology Centre, working on fraud detection, customer intelligence, and production data systems on GCP. IIT Guwahati alum, Google Cloud certified. I care about building things that actually ship: pipelines that don't break at 3am, models that move metrics, and the occasional side project that scratches a creative itch.",
+  bio: "ML Engineer at Lloyds Technology Centre, working on fraud detection, customer intelligence, and production data systems on GCP. IIT Guwahati alum, Google Cloud certified. Outside work I ship native macOS/iOS tools and agentic RAG systems end to end — pipelines that don't break at 3am, models that move metrics, and the occasional side project that scratches a creative itch.",
 };

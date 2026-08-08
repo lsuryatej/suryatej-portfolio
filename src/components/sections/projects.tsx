@@ -38,6 +38,24 @@ const typeAccent: Record<string, { text: string; bg: string; border: string; glo
     border: "bg-rose-500",
     glow: "rgba(251,113,133,0.06)",
   },
+  macos: {
+    text: "text-cyan-400",
+    bg: "bg-cyan-400/5",
+    border: "bg-cyan-500",
+    glow: "rgba(34,211,238,0.06)",
+  },
+  ios: {
+    text: "text-teal-400",
+    bg: "bg-teal-400/5",
+    border: "bg-teal-500",
+    glow: "rgba(45,212,191,0.06)",
+  },
+  game: {
+    text: "text-fuchsia-400",
+    bg: "bg-fuchsia-400/5",
+    border: "bg-fuchsia-500",
+    glow: "rgba(232,121,249,0.06)",
+  },
 };
 
 const typeLabels: Record<string, string> = {
@@ -46,7 +64,31 @@ const typeLabels: Record<string, string> = {
   tool: "Tool",
   ai: "AI",
   creative: "Creative",
+  macos: "macOS",
+  ios: "iOS",
+  game: "Game",
 };
+
+const statusLabels: Record<string, string> = {
+  shipped: "Shipped",
+  "in-progress": "In Progress",
+  research: "Research",
+};
+
+const statusDot: Record<string, string> = {
+  shipped: "bg-emerald-500",
+  "in-progress": "bg-violet-400",
+  research: "bg-[var(--text-faint)]",
+};
+
+function StatusBadge({ status }: { status: string }) {
+  return (
+    <span className="mono-tag inline-flex items-center gap-1.5 text-[0.65rem] text-[var(--text-muted)]">
+      <span className={cn("inline-block h-1.5 w-1.5 rounded-full", statusDot[status])} />
+      {statusLabels[status] ?? status}
+    </span>
+  );
+}
 
 /* ─── Project Row ───────────────────────────────────────────── */
 function ProjectRow({
@@ -114,9 +156,12 @@ function ProjectRow({
             <div className="flex-1 min-w-0">
               {/* Title row */}
               <div className="mb-2 flex items-start justify-between gap-4">
-                <h3 className="text-lg font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-white">
-                  {project.title}
-                </h3>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-lg font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-white">
+                    {project.title}
+                  </h3>
+                  <StatusBadge status={project.status} />
+                </div>
                 <div className="flex items-center gap-3 flex-shrink-0 pt-0.5">
                   <span
                     className={cn(
@@ -207,10 +252,62 @@ function ProjectRow({
   );
 }
 
+/* ─── More Project Row (compact, non-featured) ──────────────── */
+function MoreProjectRow({ project }: { project: (typeof projects)[0] }) {
+  const accent = typeAccent[project.type] ?? typeAccent.ml;
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border-subtle)] py-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="text-sm font-medium text-[var(--text-primary)]">
+          {project.title}
+        </span>
+        <StatusBadge status={project.status} />
+        <span className={cn("mono-tag text-[0.65rem]", accent.text)}>
+          {typeLabels[project.type] ?? project.type}
+        </span>
+      </div>
+      <div className="flex items-center gap-4">
+        {project.live && (
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "flex items-center gap-1.5 text-xs transition-colors",
+              accent.text,
+              "hover:underline underline-offset-2"
+            )}
+          >
+            <ExternalLink size={12} />
+            <span>Live</span>
+          </a>
+        )}
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "flex items-center gap-1.5 text-xs transition-colors",
+              accent.text,
+              "hover:underline underline-offset-2"
+            )}
+          >
+            <Github size={12} />
+            <span>Source</span>
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ─── Projects Section ──────────────────────────────────────── */
 export default function Projects() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const featuredProjects = projects.filter((p) => p.featured);
+  const moreProjects = projects.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="py-32">
@@ -237,10 +334,21 @@ export default function Projects() {
 
         {/* Project rows */}
         <div>
-          {projects.map((project, i) => (
+          {featuredProjects.map((project, i) => (
             <ProjectRow key={project.id} project={project} index={i} />
           ))}
         </div>
+
+        {moreProjects.length > 0 && (
+          <div className="mt-16">
+            <p className="mono-tag mb-4 text-[var(--text-faint)]">Also built</p>
+            <div>
+              {moreProjects.map((project) => (
+                <MoreProjectRow key={project.id} project={project} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
