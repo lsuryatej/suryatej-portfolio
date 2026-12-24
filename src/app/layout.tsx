@@ -1,49 +1,32 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { Analytics } from '@vercel/analytics/next';
+import type { Metadata, Viewport } from "next";
+import { Anek_Latin, Anybody, Climate_Crisis } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { personal } from "@/lib/data";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const anek = Anek_Latin({ variable: "--font-anek", subsets: ["latin"], axes: ["wdth"] });
+// The two projects with a face of their own keep it.
+const anybody = Anybody({ variable: "--font-anybody", subsets: ["latin"], axes: ["wdth"], preload: false });
+const climate = Climate_Crisis({ variable: "--font-climate", subsets: ["latin"], axes: ["YEAR"], preload: false });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
+const title = `${personal.name}, ${personal.role}`;
+const description = "I build fraud models at Lloyds Technology Centre in Hyderabad, and things like a city map that stretches by travel time.";
 
 export const metadata: Metadata = {
-  title: "Suryatej Lalam | ML Engineer",
-  description:
-    "Machine Learning Engineer building intelligent systems and data pipelines. Based in Hyderabad, India.",
-  keywords: ["ML Engineer", "Machine Learning", "Data Engineering", "GCP", "BigQuery", "AI"],
-  authors: [{ name: "Suryatej Lalam" }],
-  openGraph: {
-    title: "Suryatej Lalam | ML Engineer",
-    description: "Building intelligent systems. Occasionally, creative ones.",
-    type: "website",
-  },
+  metadataBase: new URL("https://suryatej.vercel.app"),
+  title: { default: title, template: `%s | ${personal.name}` },
+  description,
+  authors: [{ name: personal.name }],
+  openGraph: { title, description, type: "website", url: "/", images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hyderabad stretched by travel time" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
 };
+export const viewport: Viewport = { themeColor: "#56bdb5" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${plusJakartaSans.variable} ${geistMono.variable} ${instrumentSerif.variable} antialiased noise`}
-      >
+    <html lang="en" className={`${anek.variable} ${anybody.variable} ${climate.variable}`}>
+      <body>
+        <a className="skip" href="#work">Skip to the work</a>
         {children}
         <Analytics />
       </body>

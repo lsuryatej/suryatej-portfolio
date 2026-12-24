@@ -1,6 +1,9 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
 
+/** Visitors' words go into an HTML email, so they must not be able to add HTML of their own. */
+const plain = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
 export async function POST(req: Request) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     try {
@@ -20,24 +23,24 @@ export async function POST(req: Request) {
             subject: subject ? `[Portfolio] ${subject}` : `[Portfolio] New message from ${name}`,
             html: `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #7c3aed;">New message from your portfolio</h2>
+          <h2 style="color: #06302f;">New message from your portfolio</h2>
           <table style="width:100%; border-collapse: collapse;">
             <tr>
               <td style="padding: 8px 0; color: #6b7280; width: 80px;"><strong>Name</strong></td>
-              <td style="padding: 8px 0;">${name}</td>
+              <td style="padding: 8px 0;">${plain(name)}</td>
             </tr>
             <tr>
               <td style="padding: 8px 0; color: #6b7280;"><strong>Email</strong></td>
-              <td style="padding: 8px 0;"><a href="mailto:${email}">${email}</a></td>
+              <td style="padding: 8px 0;"><a href="mailto:${plain(email)}">${plain(email)}</a></td>
             </tr>
             ${subject ? `
             <tr>
               <td style="padding: 8px 0; color: #6b7280;"><strong>Subject</strong></td>
-              <td style="padding: 8px 0;">${subject}</td>
+              <td style="padding: 8px 0;">${plain(subject)}</td>
             </tr>` : ""}
           </table>
           <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 16px 0;" />
-          <p style="color: #374151; white-space: pre-wrap; line-height: 1.6;">${message}</p>
+          <p style="color: #374151; white-space: pre-wrap; line-height: 1.6;">${plain(message)}</p>
         </div>
       `,
         });
