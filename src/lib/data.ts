@@ -40,7 +40,7 @@ export const cases: Record<Slug, CaseStudy> = {
     intro: "You have eight days to move stolen money through other people’s accounts. Every night a trained model reads all 600 customers and freezes its top two suspects. When it is over, the game shows which of your payments gave you away.",
     finding: {
       title: "Better detection only gets you so far",
-      text: "A detective who already knows every guilty account still loses £2,551. The Hound is about £480 away from that, so most of what is left comes down to how often it may act, not how well it sees.",
+      text: "A detective who already knows every guilty account still loses £2,551 to the best plan I found. The Hound is about £480 away from that, so most of what is left comes down to how often it may act, not how well it sees.",
     },
     made: "Everything in Mule is made up: the town, the people, the bank, the money. It uses no real bank’s data, rules or methods.",
     sections: [
@@ -97,7 +97,7 @@ export const cases: Record<Slug, CaseStudy> = {
         "There is no server. A worker in the page finds the quickest route from one point to all 3,208 stops, for every half hour of the day, in about half a second on a laptop. The router is checked against a separate Python version that uses a different algorithm.",
       ] },
       { title: "A map that cannot fold", text: [
-        "A place 11 km away on the metro can be quicker to reach than one 9 km away, so a map that obeyed time exactly would fold over itself. I keep every direction true and let distance only grow along each ray. The price is accuracy: the typical place is drawn 3.9% off its timetable time, and the worst tenth more than 20% off.",
+        "A place 11 km away on the metro can be quicker to reach than one 9 km away, so a map that obeyed time exactly would fold over itself. I keep every direction true and let distance only grow along each ray. The price is accuracy: at 9 am the typical place is drawn 3.9% off its timetable time, and the worst tenth more than 20% off.",
       ] },
       { title: "What a fresh look changed", text: [
         "The first version coloured quick places red. Coming back to it fresh, I read red as bad traffic myself, so green now means quick to reach at every hour. Cars came the same way: I knew the midnight trip was faster by cab than the map claimed.",
@@ -116,10 +116,10 @@ export const cases: Record<Slug, CaseStudy> = {
     playLabel: "Open the cliff",
     code: "https://github.com/lsuryatej/fossil-record",
     line: "A cliff where every fossil can wake up.",
-    intro: "A computer ran a small planet for 13 of its years. 32 kinds of animal evolved there with nobody designing them, and 16 died out. Pick one and the rock gives way: it is alive behind it, in the world it lived in.",
+    intro: "A computer ran a small planet for 13 of its years. I set two kinds of animal loose, and 30 more evolved from them. 16 of the 32 died out. Pick one and the rock gives way: it is alive behind it, in the world it lived in.",
     finding: {
       title: "The dead mostly could not come back",
-      text: "I released 60 of each kind into the last year. Ten minutes later a typical living kind had grown to 126. A typical extinct one had dropped to 49.",
+      text: "I released 60 of each kind into the last year. Ten simulated minutes later a typical living kind had grown to 126. A typical extinct one had dropped to 49.",
     },
     made: "One simulated history, not a model of real evolution. A different start would give different animals.",
     sections: [
@@ -130,7 +130,7 @@ export const cases: Record<Slug, CaseStudy> = {
         "I saved eleven whole worlds as bytes: every animal, plant, drop of soil water, and the random number generator. Opening one carries on the original run bit for bit. A test wakes the first and last, runs each for 500 steps and compares every animal with the original.",
       ] },
       { title: "The one that broke the pattern", text: [
-        "One extinct scavenger, nicknamed Wonder Woman, grew from 60 to 632, far more than anything alive. I tested two reasons. Prey forgetting to be afraid was probably not it: giving them back their early fear changed nothing. Being stuck on an island was. Kept to that landmass again, it only reached 85.",
+        "One extinct scavenger, nicknamed Wonder Woman, grew from 60 to 632, far more than anything alive. I tested two reasons. Prey forgetting to be afraid was probably not it: giving them back a little of their early fear changed almost nothing. Being stuck on an island was. Kept to that landmass again, it only reached 85.",
       ] },
       { title: "What killed them", text: [
         "Of 157,152 recorded deaths, 45% were heat or cold, 31% hunger, 21% old age and only 4% hunters. From year 6 to year 10 no animal alive could hunt, and then a grazing line took it up again.",
@@ -178,7 +178,7 @@ export const apps = {
   jot: {
     title: "Jot",
     text: "A scratchpad that does the maths. Press Option+A anywhere and type. It adds up totals, converts units and currency, and runs timers.",
-    detail: "Plain Swift, no dependencies, no tracking, about a 1.2 MB download.",
+    detail: "Plain Swift, no dependencies, no tracking, about a 1.3 MB download.",
     download: "https://github.com/lsuryatej/jot/releases/latest",
     code: "https://github.com/lsuryatej/jot",
   },
@@ -189,54 +189,57 @@ export const apps = {
     download: "https://github.com/lsuryatej/PixelCat/releases/latest",
     code: "https://github.com/lsuryatej/PixelCat",
   },
-  more: [
-    { title: "Recast", text: "Right-click a file in Finder and convert it. Video, audio, images and PDFs, all on your own Mac.", href: "https://github.com/lsuryatej/recast" },
-    { title: "Ghost Text", text: "Grey next-word suggestions while you type in other apps, from a model on your own Mac. Early, but working.", href: "https://github.com/lsuryatej/ghost-text" },
-  ],
+  recast: { title: "Recast", text: "Right-click a file in Finder and convert it. The app also does video, audio, HEIC and batches, all on your own Mac.", href: "https://github.com/lsuryatej/recast" },
+  ghost: { title: "Ghost Text", text: "Grey next-word suggestions in any Mac app. This page only knows a few dozen phrases. The app asks a language model on your own Mac. Early, but working.", href: "https://github.com/lsuryatej/ghost-text" },
 };
 
-export const studies = [
-  {
-    finding: "Gold does not sag before Diwali and rally into it.",
-    text: "I tested three claims about festival season on 5,935 trading days. None held up. The strongest effect ran the opposite way.",
+export const studies = {
+  gold: {
+    finding: "Gold does not rally into Diwali.",
+    text: "I tested three claims about festival season on 5,935 trading days. None held up. Take out gold’s usual climb, and it did better than normal before Dhanteras in 10 years out of 21.",
     name: "Gold and silver seasonality",
+    href: undefined,
+    /** Change in the rupee price over the 30 trading days before Dhanteras, 2004 to 2025, in percent. */
+    years: [3.6, 5.7, -8.7, 10.9, 4.6, 2.5, 3.6, -4.8, 0.2, -6.8, 0.9, -5.6, -3.3, -0.8, 5.2, -1.2, -0.8, 3.6, -0.03, 5.6, 8.2, 15.7],
   },
-  {
-    finding: "A late parcel is rated 1.7 stars lower. This model sees it coming.",
-    text: "In about 100,000 Brazilian orders, late ones averaged 2.57 stars and the rest 4.29. The model ranks which will be late with a ROC-AUC of 0.71, against 0.64 for a simple baseline.",
+  parcels: {
+    finding: "A late parcel is rated 1.7 stars lower. So I trained a model to spot them early.",
+    text: "From about 100,000 orders in Brazil. The model ranks which will be late with a ROC-AUC of 0.71, against 0.64 for a simple baseline.",
     name: "Late delivery prediction",
     href: "https://github.com/lsuryatej/Operational-Intelligence-for-Digital-Marketplace",
   },
-  {
-    finding: "Extra search words help vague questions, not precise ones.",
-    text: "The best match scored 27% higher on a vague question and no better on a precise one. A small test: four questions, ten documents.",
+  search: {
+    finding: "Extra search words helped the vague question most.",
+    text: "The best match scored 27% higher on the vague question and no better on the one that already matched well. A small test: four questions, ten documents.",
     name: "Context-aware retrieval",
     href: "https://github.com/lsuryatej/context-aware-retrieval-engine",
+    /** How close the best match was, from 0 to 1. */
+    tries: [
+      { asked: "why is everything so slow sometimes", words: "latency, bottleneck, performance degradation", plain: 0.333, added: 0.4228 },
+      { asked: "How is data consistency maintained across distributed nodes?", words: "replication, synchronization, CAP theorem, storage, persistence", plain: 0.7128, added: 0.7095 },
+    ],
   },
-  {
-    finding: "Synthetic customers can stand in for most of the real ones.",
-    text: "A model trained only on synthetic bank data kept 93.7% of the F1 score of one trained on real data.",
+  bank: {
+    finding: "Made-up customers can stand in for most of the real ones.",
+    text: "Trained only on synthetic data, the model scored an F1 of 0.555 on real customers. Trained on real data it scored 0.594.",
     name: "Synthetic and real bank data",
     href: "https://github.com/lsuryatej/ML-Project-Predicting-Bank-Term-Deposit-Subscriptions-",
   },
-];
+};
 
 export const civic = {
   title: "CivicSignal",
   finding: "Ask what a city council did, and check the answer.",
-  text: "It transcribes Boston council meetings of up to six hours and answers with the moment it was said. Every claim about a vote is then checked against a record the writing model never sees. If it cannot be checked, it says so.",
+  text: "It transcribes Boston council meetings, one of them over six hours long, and answers with the moment it was said. When it says what happened to a docket, one numbered item, that is checked against a separate record the writing model never sees. If it cannot be checked, it says so.",
 };
 
 export const market = {
   title: "market-etl",
-  finding: "48 trading strategies walked in. None got past my tests.",
-  text: "I built a test bench that catches trading ideas which only look good. It graded 26,050 forecasts, and the best forecaster was right 50.9% of the time, when always saying “up” scores 55.6%. Claude had a turn too: 48.5% on 295 predictions, against 58.0% for “up”.",
+  finding: "3 trading strategies, 16 stocks, 48 tries. None got past my tests.",
+  text: "I built a test bench that catches trading ideas which only look good. Then I asked who can call a share’s next five days. Over 5,210 calls each, always saying “up” was right 55.6% of the time and my best forecaster, a rule that reads indicators, 50.9%. Claude got 48.5% of 295, where “up” got 58.0%.",
+  dare: "Your turn. Beat “up”.",
   href: "https://github.com/lsuryatej/market-etl",
   code: "Code and full write-ups",
-  scores: [
-    { name: "Always “up”", value: 55.6 },
-    { name: "The best forecaster", value: 50.9 },
-  ],
 };
 
 export interface Item { title: string; text: string; tools: string; href: string }
@@ -244,11 +247,11 @@ export interface Item { title: string; text: string; tools: string; href: string
 export const more: { group: string; items: Item[] }[] = [
   { group: "Machine learning and data", items: [
     { title: "FPL optimiser", text: "Plans fantasy football transfers weeks ahead", tools: "Python, PuLP, pandas", href: "https://github.com/lsuryatej/fpl" },
-    { title: "Kerb", text: "Checks whether a venue’s photos and sound match its listing. In progress", tools: "PyTorch, CLIP, audio models", href: "https://github.com/lsuryatej/kerb" },
+    { title: "Kerb", text: "Finds venue listings that reuse the same photos. Early and unfinished", tools: "PyTorch, CLIP, hnswlib", href: "https://github.com/lsuryatej/kerb" },
     { title: "marketwatch", text: "Share prices beside the mood of the news about them", tools: "FinBERT, TimescaleDB, FastAPI, Next.js", href: "https://github.com/lsuryatej/marketwatch" },
   ] },
   { group: "Tools for AI agents", items: [
-    { title: "flowstate", text: "Keeps track of where you left off in Claude Code", tools: "Tauri, React, TypeScript", href: "https://github.com/lsuryatej/flowstate" },
+    { title: "flowstate", text: "A desktop app for Claude Code that keeps track of where you left off. In progress", tools: "Tauri, React, TypeScript", href: "https://github.com/lsuryatej/flowstate" },
     { title: "Skill router", text: "Sends a request to the right Claude skill. Merged into an open source collection", tools: "Claude skills, Markdown", href: "https://github.com/sickn33/agentic-awesome-skills/pull/189" },
   ] },
   { group: "Mac tools", items: [
@@ -285,7 +288,7 @@ export const resume = {
     { title: "Mule", href: "https://lsuryatej.github.io/mule/", text: "A graph neural network fraud detector with 0.98 average precision on unseen simulated towns, playable in the browser. PyTorch, TypeScript." },
     { title: "market-etl", href: "https://github.com/lsuryatej/market-etl", text: "An evaluation harness that scored five forecasters on 26,050 predictions, then a Claude agent on 295, with calibration and paired significance tests. Python, pytest." },
     { title: "Elastic Hyderabad", href: "https://lsuryatej.github.io/elastic-hyderabad/", text: "Repaired a public timetable of 44,892 trips and routes all 3,208 stops in the browser in about half a second on a laptop. TypeScript, Python." },
-    { title: "Late delivery prediction", href: "https://github.com/lsuryatej/Operational-Intelligence-for-Digital-Marketplace", text: "About 100,000 orders across nine tables, split by time. ROC-AUC 0.707 against 0.641 for logistic regression. LightGBM, SHAP, FastAPI." },
+    { title: "Late delivery prediction", href: "https://github.com/lsuryatej/Operational-Intelligence-for-Digital-Marketplace", text: "About 100,000 orders across eight tables, split by time. ROC-AUC 0.707 against 0.641 for logistic regression. LightGBM, SHAP, FastAPI." },
     { title: "Jot", href: "https://github.com/lsuryatej/jot", text: "A native Mac scratchpad with released downloads and no dependencies. Swift." },
   ],
   skills: [

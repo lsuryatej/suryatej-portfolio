@@ -20,7 +20,7 @@ export interface View {
   /** Milliseconds since the last drawn frame, for judging how the device copes. */
   dt: number;
 }
-interface Scene { track: HTMLElement; draw: (p: number, view: View) => void; top: number; height: number; w: number; h: number; at: number; drawn: number }
+interface Scene { track: HTMLElement; draw: (p: number, view: View) => void; top: number; height: number; w: number; h: number; at: number; drawn: number; away?: boolean }
 
 const scenes = new Set<Scene>();
 let raf = 0, last = 0, lastY = 0, watch: ResizeObserver | null = null;
@@ -35,12 +35,15 @@ function frame(t: number) {
   last = t; lastY = y;
   let moving = false;
   for (const s of scenes) {
+    /* Safari paints its bottom bar in the colour of the last sticky thing it saw, so a scene lets go once it is well out of sight. */
+    const away = y < s.top - innerHeight * 1.5 || y > s.top + s.height + innerHeight * 0.25;
+    if (away !== s.away) { s.away = away; s.track.toggleAttribute("data-away", away); }
     if (y < s.top - innerHeight * 1.3 || y > s.top + s.height + innerHeight * 0.3) { s.at = y; continue; }
     s.at = jumped || Number.isNaN(s.at) ? y : s.at + (y - s.at) * (1 - Math.exp(-dt / 75));
     if (Math.abs(y - s.at) < 0.4) s.at = y; else moving = true;
     if (s.at === s.drawn) continue;
     s.drawn = s.at;
-    s.draw(clamp((s.at - s.top) / (s.height - s.h)), { w: s.w, h: s.h, enter: clamp(1 + (s.at - s.top) / innerHeight), dt });
+    s.draw(clamp((s.at - s.top) / Math.max(s.height - s.h, 1)), { w: s.w, h: s.h, enter: clamp(1 + (s.at - s.top) / innerHeight), dt });
   }
   if (moving) wake();
 }
@@ -56,7 +59,7 @@ export function useStage(track: RefObject<HTMLElement | null>, draw: Scene["draw
     let scene: Scene | null = null;
     const off = () => {
       if (!scene) return;
-      scenes.delete(scene); scene = null;
+      scene.track.removeAttribute("data-away"); scenes.delete(scene); scene = null;
       if (scenes.size) return;
       removeEventListener("scroll", wake); watch?.disconnect(); watch = null; cancelAnimationFrame(raf); raf = 0;
     };

@@ -134,7 +134,7 @@ export default function Day({ children }: { children: React.ReactNode }) {
   return (
     <div className="track day-track" ref={track}>
       <section className="stage day" aria-labelledby="elastic">
-        <canvas ref={canvas} role="img" aria-label="Hyderabad drawn by travel time from Charminar. The city keeps its shape through the day and spreads far apart after 10 pm, when buses and metro trains stop." />
+        <canvas ref={canvas} role="img" aria-label="Hyderabad drawn by travel time from Charminar. The city keeps its shape through the day and spreads far apart from about 10:30 pm, as buses and metro trains thin out." />
         <div className="day-words">{children}</div>
         <div className="day-clock">
           <p className="day-now"><span className="day-time">9:00</span> <span className="day-half">am</span></p>

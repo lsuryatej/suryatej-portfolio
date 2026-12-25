@@ -13,7 +13,8 @@ export default function NavHide({ children }: { children: React.ReactNode }) {
       el.dataset.at = y < 40 ? "top" : y > from ? "away" : "back";
       from = y;
     };
-    on();
+    // Opened part of the way down (a link, or coming back): the links need their background.
+    if (from >= 40) nav.current!.dataset.at = "back";
     addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
   }, []);

@@ -1,14 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Footer, Nav } from "@/components/chrome";
+import BeatUp from "@/components/beat-up";
+import Cat, { LooseCat } from "@/components/cat";
+import Council from "@/components/council";
+import Tape from "@/components/tape";
 import Day from "@/components/day";
-import Cat from "@/components/cat";
 import Dig from "@/components/dig";
+import Ghost from "@/components/ghost";
+import Guesses from "@/components/guesses";
 import JotNote from "@/components/jot-note";
 import MuleScene from "@/components/mule-scene";
 import Opening from "@/components/opening";
-import { apps, cases, civic, contract, job, market, more, studies, type CaseStudy } from "@/lib/data";
+import Recast from "@/components/recast";
+import { apps, cases, civic, contract, job, market, more, type CaseStudy } from "@/lib/data";
 
 function Actions({ of }: { of: CaseStudy }) {
   return (
@@ -87,28 +92,22 @@ export default function Home() {
               <p>{market.text}</p>
               <p className="small"><b>{market.title}</b>. <a href={market.href}>{market.code}</a></p>
             </div>
-            <figure>
-              <dl>{market.scores.map((s) => <div key={s.name} style={{ "--v": s.value / 60 } as React.CSSProperties}><dt>{s.name}</dt><dd>{s.value}%</dd></div>)}</dl>
-              <figcaption className="small">How often each was right about a share going up or down. Bars start at zero.</figcaption>
-            </figure>
-          </article>
-          <article className="civic">
-            <Image src="/media/civicsignal-answer.webp" alt="CivicSignal answering what happened to docket 1391, with a note that the answer matches the vote record" width={640} height={290} />
             <div>
-              <h3>{civic.finding}</h3>
-              <p>{civic.text}</p>
-              <p className="small">{civic.title}. The code is private for now.</p>
+              <h3 className="dare">{market.dare}</h3>
+              <BeatUp />
             </div>
           </article>
-          <ul>
-            {studies.map((s) => (
-              <li key={s.name}>
-                <h3>{s.finding}</h3>
-                <p>{s.text}</p>
-                <p className="small">{s.href ? <a href={s.href}>{s.name}</a> : `${s.name}. Not published.`}</p>
-              </li>
-            ))}
-          </ul>
+          <Guesses />
+          <article className="civic">
+            <Tape><h3>{civic.finding}</h3></Tape>
+            <div className="civic-check">
+              <div>
+                <p>{civic.text}</p>
+                <p className="small">{civic.title}. The code is private for now.</p>
+              </div>
+              <Council />
+            </div>
+          </article>
         </section>
 
         <section className="apps" id="apps" aria-labelledby="apps-title">
@@ -131,13 +130,23 @@ export default function Home() {
             </div>
             <Cat />
           </article>
-          <ul className="app-more">
-            {apps.more.map((a) => <li key={a.title}><h3><a href={a.href}>{a.title}</a></h3><p>{a.text}</p></li>)}
-          </ul>
+          <div className="app-pair">
+            <article className="app-recast">
+              <div><h3>{apps.recast.title}</h3><p>{apps.recast.text}</p></div>
+              <Recast />
+              <p className="actions"><a href={apps.recast.href}>Code</a></p>
+            </article>
+            <article className="app-ghost">
+              <div><h3>{apps.ghost.title}</h3><p>{apps.ghost.text}</p></div>
+              <Ghost />
+              <p className="actions"><a href={apps.ghost.href}>Code</a></p>
+            </article>
+          </div>
         </section>
 
         <section className="all" id="more" aria-labelledby="more-title">
           <h2 id="more-title">More projects</h2>
+          <LooseCat />
           {more.map((g) => (
             <div className="group" key={g.group}>
               <h3>{g.group}</h3>
