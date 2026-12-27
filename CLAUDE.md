@@ -23,8 +23,8 @@ No test suite is configured.
 - `src/components/beat-up.tsx`: the up or down game. `public/media/up.dat` holds 200 real weeks as rescaled shapes with no price levels, made by `scripts/export-up.py` from a rerun of market-etl's `agent_eval.py`. Scrolling draws the first line only.
 - `src/components/guesses.tsx`: the four small studies as questions. Both faces share a grid cell, so answering must not change the height. `deck.tsx` stacks them: each sticks while the next slides over it, and one taller than the window sticks by its bottom edge.
 - `src/components/tape.tsx`: the council meeting running past until 23:42. The lines are CivicSignal's own transcript of meeting 14218, word for word, mistakes included. Do not tidy them.
-- `src/components/jot-note.tsx`: Jot's note, typed by scrolling, once. Touching it finishes it.
-- `src/components/council.tsx`, `src/lib/claims.ts`: CivicSignal's claim checker rewritten for the web. It must agree with `claims.py`: compare them after a change to either. The record holds one docket.
+- `src/components/jot-note.tsx`: Jot's note, typed by scrolling, once. Touching it finishes it. The section copies Jot's own page (lsuryatej.github.io/jot): its papers and inks, the system monospace, and a dot at every row. Keep everything in it on the `--row` pitch.
+- `src/components/council.tsx`, `src/lib/claims.ts`: CivicSignal's claim checker rewritten for the web. It must agree with `claims.py`: both must pass CivicSignal's `tests/claim_cases.json`. The record holds one docket.
 - `src/components/recast.tsx`: converts `public/media/cliff-photo.jpg` in the visitor's browser. Nothing is uploaded.
 - `src/components/ghost.tsx`, `src/lib/ghost.ts`: next words from phrases written for this page, not the app's language model. The copy has to say so.
 - `src/components/cat.tsx`: PixelCat, copied cell for cell from the app. `LooseCat` walks the lines of More projects.

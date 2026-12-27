@@ -10,10 +10,10 @@ chicken = people * 180 g
 rice = people * 120 g
 chicken to kg
 
-groceries = 2140
+food = 2140
 auto = 170
 total
-(groceries + auto) / people`;
+(food + auto) / people`;
 const HINT = "people = 7";
 
 /** A note you can type in. Scrolling writes it once, and the answers follow each line. */
@@ -38,14 +38,16 @@ export default function JotNote() {
     requestAnimationFrame(() => { el.focus({ preventScroll: true }); el.setSelectionRange(at - 1, at); });
   };
   const answers = margin(text);
+  const before = text.split("\n"), writing = text !== NOTE && NOTE.startsWith(text);
   return (
     <div className="jot" ref={box}>
       <div className="jot-paper">
         <textarea ref={field} aria-label="A Jot note you can type in" aria-describedby="jot-answers" value={text} rows={Math.max(NOTE.split("\n").length, answers.length)}
           onPointerDown={mine} onFocus={mine} onChange={(e) => setText(e.target.value)} wrap="off" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" />
-        <div className="jot-margin" id="jot-answers">{answers.map((a, i) => <output key={i}>{a}</output>)}</div>
+        <div className="jot-margin" id="jot-answers">{answers.map((a, i) => <output key={i} data-long={a.length > 9 || undefined}>{a}</output>)}</div>
+        {writing && <span className="jot-caret" aria-hidden style={{ transform: `translate(${before.at(-1)!.length}ch, calc(${before.length - 1} * var(--row)))` }} />}
       </div>
-      <p><button type="button" className="jot-try" onClick={change}>Change the 7</button>, or write your own sums.</p>
+      <p className="jot-hint"><button type="button" className="jot-try" onClick={change}>Change the 7</button>, or write your own sums.</p>
     </div>
   );
 }

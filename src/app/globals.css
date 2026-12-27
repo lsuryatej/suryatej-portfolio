@@ -155,14 +155,40 @@ b { font-weight: 680; }
 .apps article { display: grid; gap: 1.5rem; align-items: center; }
 .apps article > div { display: grid; gap: 0.8rem; }
 .apps article h3 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 760; }
-/* Jot's own cream paper, and it works: type in it. */
-.app-jot { background: #f7f0e1; color: #2e271c; --ink: #2e271c; --button: #2e271c; margin-inline: calc(var(--edge) * -1); padding: clamp(2.5rem, 6vw, 5rem) var(--edge); }
-/* Rows are whole pixels: Safari rounds them in a text box, and the answers must stay level with their lines. */
-.jot-paper { --row: 35px; position: relative; overflow: hidden; font: 460 clamp(1.05rem, 1.75vw, 1.5rem)/var(--row) -apple-system, "Helvetica Neue", Arial, sans-serif; border-block: 1px solid rgb(46 39 28 / 0.35); }
-.jot textarea { display: block; width: 100%; padding: 0.6rem 40% 0.6rem 0; border: 0; background: none; font: inherit; color: inherit; white-space: pre; overflow: auto hidden; resize: none; scrollbar-width: none; }
-.jot-margin { position: absolute; inset: 0.6rem 0 auto auto; display: grid; justify-items: end; pointer-events: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; color: #a3310f; }
-.jot-margin output { height: var(--row); padding-left: 0.8rem; background: #f7f0e1; }
-.jot-try { padding: 0.4rem 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em; cursor: pointer; }
+/* A Jot note, as on Jot's own page: its three papers and inks, the system monospace, and a dot at every line.
+   Every row is --row high, in whole pixels, so the text, the answers and the dots stay level. */
+.apps .app-jot { --row: 28px; --pitch: 22px; --paper: #f7f0e1; --ink: #2e271c; --soft: #6b5e4a; --accent: #2e6a47; --dot: rgb(102 87 61 / 0.22);
+  --button: var(--accent); align-items: start; gap: var(--row); margin-inline: calc(var(--edge) * -1); padding: calc(var(--row) * 2) var(--edge); color: var(--ink);
+  background: var(--paper) radial-gradient(circle, var(--dot) 1px, transparent 1.3px) calc(var(--edge) - var(--pitch) / 2) calc(var(--row) / 2) / var(--pitch) var(--row);
+  font: 400 1rem/var(--row) ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-stretch: normal; letter-spacing: 0; font-variant-ligatures: none; transition: background-color 0.3s, color 0.3s; }
+.apps .app-jot:has([value="White"]:checked) { --paper: #ffffff; --ink: #1c1c1e; --soft: #636366; --dot: rgb(0 0 0 / 0.16); }
+.apps .app-jot:has([value="True dark"]:checked) { --paper: #131315; --ink: #e8e5e0; --soft: #a39d94; --accent: #7ac78f; --dot: rgb(255 255 255 / 0.14); }
+.apps .app-jot > div { gap: 0; }
+.apps .app-jot h3 { font-family: inherit; font-size: 1.6em; font-weight: 700; line-height: calc(var(--row) * 2); letter-spacing: -0.02em; font-stretch: normal; }
+.app-jot h3 span, .jot-soft { color: var(--soft); }
+.app-jot h3 span { font-weight: 400; }
+.jot-words p { max-width: 56ch; text-wrap: pretty; }
+.jot-soft { margin-top: var(--row); }
+.jot-papers { display: flex; flex-wrap: wrap; column-gap: 2ch; margin: var(--row) 0 0; padding: 0; border: 0; }
+.jot-papers legend { float: left; padding: 0; color: var(--soft); }
+.jot-papers label { position: relative; color: var(--soft); cursor: pointer; }
+.jot-papers label::after { content: ""; position: absolute; inset: -8px -1ch; }
+.jot-papers input { position: absolute; opacity: 0; }
+.jot-papers input:checked + span { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.jot-papers input:focus-visible + span { outline: 2px solid; outline-offset: 3px; }
+.app-jot .actions { height: calc(var(--row) * 2); margin-top: var(--row); align-items: center; row-gap: 0; }
+.jot-paper { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 9ch; }
+@media (max-width: 350px) { .apps .app-jot { font-size: 0.9rem; } .jot-paper { grid-template-columns: minmax(0, 1fr) 7ch; } }
+.jot textarea { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; color: inherit; caret-color: var(--accent); white-space: pre; overflow: auto hidden; resize: none; scrollbar-width: none; }
+.jot textarea:focus-visible { outline: none; }
+.jot textarea:focus-visible ~ .jot-margin::after { content: ""; position: absolute; inset: auto 0 -2px; height: 2px; background: var(--accent); }
+.jot-margin { display: grid; align-content: start; justify-items: end; pointer-events: none; white-space: nowrap; color: var(--accent); font-variant-numeric: tabular-nums; }
+.jot-margin output { height: var(--row); }
+.jot-margin output[data-long] { padding-left: 1ch; background: var(--paper); }
+.jot-caret { position: absolute; top: 5px; left: 0; width: 2px; height: calc(var(--row) - 10px); background: var(--accent); }
+.jot textarea:focus ~ .jot-caret { display: none; }
+.jot-hint { margin-top: var(--row); color: var(--soft); }
+.jot-try { padding: 0.4rem 0; margin: -0.4rem 0; border: 0; background: none; color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; cursor: pointer; }
 .app-cat { background: linear-gradient(#ffcd8e, #ffe7c4); color: #3d2b24; --button: #3d2b24; margin-inline: calc(var(--edge) * -1); overflow: hidden; }
 .app-cat > div:first-child { padding: 2.5rem var(--edge) 0.5rem; }
 .cat-floor { align-self: end; overflow: hidden; }
@@ -206,7 +232,8 @@ b { font-weight: 680; }
 .up-said { min-height: 3.1em; font-weight: 560; }
 .up-ask { display: flex; gap: 2.25rem; min-height: 4rem; align-items: center; }
 .up-ask button:not(.button) { display: flex; align-items: center; gap: 0.5rem; min-height: 4rem; padding: 0; border: 0; background: none; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; cursor: pointer; transition: transform 0.35s var(--out), opacity 0.2s; }
-.up-ask button svg { width: 0.72em; fill: currentColor; }
+.up-ask button:not(.button) svg { width: 0.72em; fill: currentColor; }
+.up-ask button:not(.button):focus-visible { outline: none; text-decoration: underline 4px; text-underline-offset: 0.14em; }
 .up-ask .rose { color: var(--rose); }
 .up-ask .fell { color: var(--fell); }
 .up-ask .rose:hover { transform: translateY(-5px); }
@@ -294,6 +321,7 @@ b { font-weight: 680; }
 .council-answer { display: grid; gap: 0.6rem; }
 .council-answer label { font-weight: 620; }
 .council textarea { width: 100%; padding: 0.4rem 0; border: 0; border-bottom: 3px solid; border-radius: 0; background: none; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 620; line-height: 1.3; resize: none; field-sizing: content; min-height: 4.2em; caret-color: #ffc14d; }
+.council textarea:focus-visible { outline: none; border-bottom-color: #ffc14d; box-shadow: 0 3px #ffc14d; }
 .council-verdict { min-height: 4.7em; animation: stamp 0.45s var(--out); transform-origin: 0 50%; }
 .council-verdict b { display: block; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .council-verdict.match b { color: #c3ecb0; }
@@ -364,8 +392,8 @@ b { font-weight: 680; }
 @media (min-width: 900px) {
   .job dl > div { grid-template-columns: 7fr 5fr; gap: 3rem; align-items: baseline; }
   .before { grid-template-columns: repeat(3, auto); }
-  .jot-paper { --row: 46px; }
-  .app-jot { grid-template-columns: 7fr 4fr; gap: 3.5rem !important; }
+  .apps .app-jot { --row: 34px; --pitch: 27px; font-size: 1.125rem; grid-template-columns: minmax(0, 46ch) minmax(0, 1fr); column-gap: clamp(3rem, 7vw, 8rem); padding-block: calc(var(--row) * 3); }
+  .app-jot > .jot { order: -1; }
   .app-cat { grid-template-columns: 4fr 6fr; }
   .app-cat > div:first-child { padding: 4rem 0 4rem var(--edge); }
   .app-pair { grid-template-columns: 1fr 1fr; }
@@ -440,7 +468,8 @@ b { font-weight: 680; }
 
 .under { display: grid; gap: 2.5rem; padding: clamp(4rem, 9vw, 7.5rem) var(--edge); color: var(--ink); }
 .under > div:first-child { display: grid; gap: 1.75rem; align-content: start; }
-.under .small { margin-top: 0.75rem; }
+.under .finding { gap: 1.75rem; }
+.under .finding div { display: grid; gap: 0.5rem; }
 .under.mule { background: linear-gradient(100deg, #c5e0ea, #dcebdb 46%, #f6d9ce) #dcebdb; }
 .under.night { --ink: #ffe9cb; --button: #f0a41c; background: #14173a; }
 @media (min-width: 900px) { .under { grid-template-columns: 7fr 5fr; gap: clamp(3rem, 8vw, 8rem); } }

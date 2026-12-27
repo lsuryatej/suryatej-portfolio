@@ -56,9 +56,8 @@ export default async function Work({ params }: Props) {
             </table>
           )}
           <section>
-            <h2>What it cannot tell you</h2>
-            <p>{c.made}</p>
-            <ul>{c.limits.map((l) => <li key={l}>{l}</li>)}</ul>
+            <h2>The fine print</h2>
+            <p>{c.fine}</p>
           </section>
           <p className="case-next">Next: <Link href={`/work/${next.slug}`}>{next.title}</Link></p>
         </div>

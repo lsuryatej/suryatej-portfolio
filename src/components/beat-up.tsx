@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { part, useStage } from "@/lib/stage";
 
 /** One week from the project's own test: 60 trading days of closes, the day of the call, and the five days after. */
@@ -59,7 +60,7 @@ export default function BeatUp() {
   const [failed, setFailed] = useState(false);
   const all = useRef<Week[]>([]);
   const box = useRef<HTMLDivElement>(null);
-  const wait = useRef(0);
+  const ask = useRef<HTMLDivElement>(null);
   const past = useRef<SVGPathElement>(null);
   const pen = useRef<HTMLSpanElement>(null);
   const drawn = useRef(1);
@@ -76,7 +77,7 @@ export default function BeatUp() {
   useEffect(() => {
     const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: "600px" });
     near.observe(box.current!);
-    return () => { near.disconnect(); clearTimeout(wait.current); };
+    return () => near.disconnect();
   }, [load]);
 
   const turn = open ? marks.length - 1 : marks.length;
@@ -89,8 +90,12 @@ export default function BeatUp() {
     setMarks([...marks, { you: right, up: rose, rule: week.rule === rose }]);
     setSaid(`${right ? "Right." : "Wrong."} ${week.who}, ${week.when}: ${rose ? "up" : "down"} ${Math.abs(week.move)}%.`);
     setOpen(true);
-    wait.current = window.setTimeout(() => setOpen(false), 1700);
   };
+  /** The answer stays with its own chart until the visitor moves on. */
+  const next = () => { setSaid(""); setOpen(false); };
+  // The buttons swap places. A click from the keyboard has no detail, and its focus must not be left behind.
+  const keys = useRef(false);
+  useEffect(() => { if (keys.current) ask.current?.querySelector("button")?.focus({ preventScroll: true }); keys.current = false; }, [open, marks.length]);
   /** The first line is drawn by scrolling, with the dot as its pen. After a guess, lines simply appear. */
   const sketch = (t: number) => {
     drawn.current = t;
@@ -122,10 +127,11 @@ export default function BeatUp() {
       <p className="up-said" role="status">{over
         ? <><b>{you > up ? "You beat “up”." : you === up ? "You tied with “up”." : "“Up” beat you."}</b> You {you}, always “up” {up}, my best forecaster {count("rule")}, on the same ten weeks.</>
         : said || "A real share, 60 trading days. Is it higher or lower five days later?"}</p>
-      <div className="up-ask">
+      <div className="up-ask" ref={ask} onClickCapture={(e) => { keys.current = e.detail === 0; }}>
         {over
           ? <button type="button" className="button" onClick={again}>Ten more</button>
-          : [true, false].map((u) => <button key={String(u)} type="button" className={u ? "rose" : "fell"} aria-disabled={open || !week} onClick={() => guess(u)}>
+          : open ? <button type="button" className="button" onClick={next}>{marks.length < TURNS ? "Next share" : "See how you did"}<ArrowRight size={20} aria-hidden /></button>
+          : [true, false].map((u) => <button key={String(u)} type="button" className={u ? "rose" : "fell"} aria-disabled={!week} onClick={() => guess(u)}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={u ? "M12 3 22 20H2z" : "M12 21 2 4h20z"} /></svg>{u ? "Up" : "Down"}</button>)}
       </div>
       <div className="up-score">

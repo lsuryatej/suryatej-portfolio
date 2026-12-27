@@ -22,11 +22,13 @@ export interface CaseStudy {
   line: string;
   /** What it is, for someone who has never seen it. */
   intro: string;
-  finding: { title: string; text: string };
+  /** What turned out strange. Both show on the home page. */
+  odd: { title: string; text: string }[];
   made: string;
   sections: { title: string; text: string[] }[];
   table?: { caption: string; head: string[]; rows: string[][] };
-  limits: string[];
+  /** What the project cannot tell you, in plain words. */
+  fine: string;
 }
 
 export const cases: Record<Slug, CaseStudy> = {
@@ -37,43 +39,48 @@ export const cases: Record<Slug, CaseStudy> = {
     playLabel: "Play Mule",
     code: "https://github.com/lsuryatej/mule",
     line: "Can you walk £10,000 past a fraud detector I trained?",
-    intro: "You have eight days to move stolen money through other people’s accounts. Every night a trained model reads all 600 customers and freezes its top two suspects. When it is over, the game shows which of your payments gave you away.",
-    finding: {
-      title: "Better detection only gets you so far",
-      text: "A detective who already knows every guilty account still loses £2,551 to the best plan I found. The Hound is about £480 away from that, so most of what is left comes down to how often it may act, not how well it sees.",
-    },
+    intro: "You have £10,000 of stolen money and eight days to get it out of a small town’s bank. Every night a model I trained goes through all 600 accounts and freezes the two it trusts least. When your time is up, the game shows you which payments gave you away.",
+    odd: [
+      { title: "A near-perfect detective, and mostly innocent people", text: "The Hound scores 0.98 out of 1 at telling thieves from customers. It usually has an ordinary gang locked up by the third night, but the rules say it freezes two accounts every night. So of the 16 it freezes in a game, about 14 belong to someone innocent." },
+      { title: "Knowing every thief still loses £2,551", text: "I also let one play who is simply told who is guilty. With two freezes a night, the best plan I found got £2,551 past it anyway." },
+    ],
     made: "Everything in Mule is made up: the town, the people, the bank, the money. It uses no real bank’s data, rules or methods.",
     sections: [
-      { title: "Why a game", text: [
-        "Fraud models are usually judged by a score on last month’s data. Thieves do not hold still like that. I wanted to see what a detector is worth against someone who is trying to beat it, and to let anyone be that someone.",
-        "So I wrote a simulator of a small town: 600 people with wages, rent, pensions and nights out over 38 days. Plenty of innocent people look guilty on purpose. Someone shares out an inheritance, flatmates pool the rent, builders pay a crew in cash.",
+      { title: "Everyone looks a bit guilty", text: [
+        "It started with a town. I wrote a simulator for 600 people and gave them 38 days of ordinary life, with wages, rent, pensions and nights out. Then I gave some of them complicated weeks. Someone has to share out an aunt’s estate. A builder gets paid for a job and pays a crew who like cash. Flatmates collect the rent in one account and send it straight on to the landlord, and a few people get married, which is expensive in every direction.",
+        "On a bank statement, all of them look like money launderers. A lot of money arrives and most of it is gone again within days. Only about one account in 125 is really in on it, and the detective has to find that one without freezing the bride.",
       ] },
       { title: "Three detectives", text: [
-        "The Rulebook is five rules a careful person might write. The Clerk is boosted trees, which also see a summary of each customer’s neighbours. The Hound is a graph neural network with 30,049 weights that passes messages along every payment.",
-        "They learned from 1,200 simulated towns and were judged on towns they had never seen. The models run in the browser, rewritten in TypeScript and checked against 10,800 scores from the Python version.",
+        "You choose who hunts you. The Rulebook is five rules a careful person might write down, about things like fast exits and heavy cash. The Clerk is a set of boosted trees that also looks at the people you deal with. The Hound is a graph neural network that follows the payments themselves, three steps out in both directions, so an account that looks spotless can still be given away by the company it keeps.",
+        "The Clerk and the Hound learned from 1,200 simulated towns, and all three play inside your browser. I rewrote the models in TypeScript for that and checked them against 10,800 scores from the Python originals.",
       ] },
-      { title: "Who you deal with gives you away", text: [
-        "Showing the trees a summary of each account’s neighbours lifted average precision from 0.66 to 0.84. The graph network reached 0.98, and held up on a gang pattern it never trained on.",
+      { title: "Sorry about your wedding", text: [
+        "I went back through 240 games to see who gets frozen by mistake. The Rulebook froze almost a third of the people sharing out an estate, and one in eight of the newlyweds. The Hound is much kinder to couples and only froze about one in 30. The person it keeps getting wrong is the builder. It froze one in six of them.",
+        "Most of that isn’t bad judgement. The Hound catches nearly all of an ordinary gang by the third night, and then there are five nights left and two freezes due on each of them. Somebody has to be the most suspicious person in a town full of innocent people.",
       ] },
-      { title: "What did not work", text: [
-        "I built a search that plays thousands of games to find the plan that beats a detective, then trained the detective on those plans, three times over. For the best model it did not help. All six plans found by the search got slightly more past it afterwards, so the game uses the version from before.",
+      { title: "Three times better, robbed just as badly", text: [
+        "One version of the Clerk only looked at a single account at a time. On paper it was three times better than the Rulebook, with an average precision of 0.66 against 0.21. Then I went looking for the worst gang each of them could meet. The Rulebook lost £5,791. The Clerk lost £5,809.",
+        "What helped was letting it see who an account deals with. That took it to 0.84 and brought the worst loss I could find down to £3,448.",
+      ] },
+      { title: "A better thief", text: [
+        "Most of those gangs came from a program that plays the thief. It plays thousands of games, keeps the plans that got the most money out, and builds new ones from those. I tried training the Hound on its best plans as well, three rounds of it, and the Hound came out slightly worse. Every plan the thief had found got between £118 and £201 more past it. The game uses the Hound from before the lessons.",
+        "Then I set the thief on a detective who can’t be fooled, because it’s simply told who is guilty. It still lost £2,551. It knows everybody’s name and only gets two freezes a night, and the money keeps moving while it waits for the next one.",
+      ] },
+      { title: "How you got caught", text: [
+        "At the end your banknote goes under ultraviolet light and the payments that gave you away show up. To find them, the game takes your payments out one at a time and asks the detective again. The ones that drop you furthest down its list are the ones you’d want back.",
       ] },
     ],
     table: {
-      caption: "Average precision, and how much of £10,000 escapes with the worst plan found for each detective",
-      head: ["Detective", "Average precision", "Escapes"],
+      caption: "How well each detective picks out thieves (average precision, where 1 is perfect), and how much of £10,000 the best plan gets past it",
+      head: ["Detective", "Average precision", "Gets past"],
       rows: [
-        ["Rules", "0.206", "£5,791"],
-        ["Trees that see neighbours", "0.840", "£3,448"],
-        ["Graph network", "0.980", "£3,028"],
-        ["Knows the truth", "n/a", "£2,551"],
+        ["The Rulebook", "0.206", "£5,791"],
+        ["The Clerk", "0.840", "£3,448"],
+        ["The Hound", "0.980", "£3,028"],
+        ["Told who is guilty", "n/a", "£2,551"],
       ],
     },
-    limits: [
-      "A simulated town is far tidier than a real one. These scores would not survive real customers.",
-      "Each model was trained once. Another random start could change the smaller differences.",
-      "Two freezes a night, guilty or not, makes a good game and a poor policy. Each mistake would be a person who cannot pay their rent.",
-    ],
+    fine: "Everything here is made up: the town, the people, the bank and the money. No real bank’s data, rules or methods went into it. A simulated town is also far tidier than a real one, so these scores wouldn’t survive real customers. Each model was trained once, which means the smaller gaps between them could be luck. And please don’t run a bank this way. Freezing two people a night whether they did anything or not is fun in a game, but each wrong guess would be somebody who can’t pay their rent.",
   },
   "elastic-hyderabad": {
     slug: "elastic-hyderabad",
@@ -82,32 +89,37 @@ export const cases: Record<Slug, CaseStudy> = {
     playLabel: "Open the map",
     code: "https://github.com/lsuryatej/elastic-hyderabad",
     line: "A map where far means slow to reach.",
-    intro: "Tap any spot and the whole city stretches around it by travel time, by bus and metro or by car. Drag the clock and it stretches again. A third view shows where buses hardly run.",
-    finding: {
-      title: "The published bus times were broken",
-      text: "Taken as written, the typical bus crawled at 1.5 km/h. Minutes had been counted again at every stop. Undoing that put all 44,892 trips back in order, at about 20 km/h.",
-    },
+    intro: "Tap anywhere in Hyderabad and the city rearranges itself around you. Places you can get to quickly slide in close, and the slow ones drift out to the edge. It works by bus and metro or by car, from 5 am to midnight, and a third view shows where buses hardly run at all.",
+    odd: [
+      { title: "Golconda Fort takes longer than HITEC City", text: "At 9 am, Golconda Fort is 8 km from Charminar and takes 68 minutes by bus. HITEC City is 14 km away and takes 58." },
+      { title: "On paper, the buses were slower than walking", text: "The public timetable had a typical bus doing 1.5 km/h, because minutes were being counted again at every stop. Undoing that put all 44,892 trips back in order, at about 20 km/h." },
+    ],
     made: "Timetables, not live positions: buses from February 2026, metro from April 2025. Car speeds are TomTom’s hourly averages for 2025.",
     sections: [
-      { title: "Repairing the timetable", text: [
-        "The public feed put the median bus at 1.5 km/h. Each stop’s elapsed time had been added to the previous stop’s clock, so the minutes piled up along the route. Taking differences between neighbours undoes it, with no negative step in 1,087,915.",
-        "Some trips were still impossibly fast. The feed links a few stops to a namesake in another town, up to 180 km away. I left those out of 495 trips and gave their minutes back.",
+      { title: "The fort takes longer than HITEC City", text: [
+        "Stand at Charminar at 9 in the morning with no car. Golconda Fort is 8 km away and takes 68 minutes. HITEC City is 14 km away and takes 58. Two of the city’s best-known landmarks are ten minutes further apart than Charminar and the office parks.",
+        "It gets stranger if you start from HITEC City. LB Nagar is 21 km off, right across the city, and takes about an hour. Bowrampet is only 12 km away and takes an hour and three quarters. LB Nagar has the metro and Bowrampet doesn’t. An ordinary map can’t show you any of that. This one puts the places that take longest furthest away.",
       ] },
-      { title: "The whole day, in the browser", text: [
-        "There is no server. A worker in the page finds the quickest route from one point to all 3,208 stops, for every half hour of the day, in about half a second on a laptop. The router is checked against a separate Python version that uses a different algorithm.",
+      { title: "Sometimes you should just walk", text: [
+        "I checked every short trip between 182 of the better-known parts of the city, up to 3 km apart, at 9 am. For one in four of them, walking is as quick as anything the timetable can offer. Kishan Bagh to Khilwat, in the old city, is 2.5 km. That’s 41 minutes on foot, and nothing in the timetable beats it.",
       ] },
-      { title: "A map that cannot fold", text: [
-        "A place 11 km away on the metro can be quicker to reach than one 9 km away, so a map that obeyed time exactly would fold over itself. I keep every direction true and let distance only grow along each ray. The price is accuracy: at 9 am the typical place is drawn 3.9% off its timetable time, and the worst tenth more than 20% off.",
+      { title: "Rush hour, end to end", text: [
+        "Miyapur and LB Nagar are the two ends of the metro’s Red Line, 26 km apart. By public transport it takes 69 minutes at 9 am and 69 minutes at 6 pm. The same trip by car takes 84 in the morning and 103 in the evening, before you’ve looked for parking.",
       ] },
-      { title: "What a fresh look changed", text: [
-        "The first version coloured quick places red. Coming back to it fresh, I read red as bad traffic myself, so green now means quick to reach at every hour. Cars came the same way: I knew the midnight trip was faster by cab than the map claimed.",
+      { title: "The city shrinks at night", text: [
+        "Drag the clock and watch what an hour gets you. From HITEC City at 9 am you can reach 627 of the 1,763 places on the map within an hour by bus and metro. At 11 pm it’s 164.",
+        "By midnight even the neighbours are a journey. HITEC City to Jubilee Hills is under 4 km. That’s about 14 minutes by public transport at 9 am and 47 at midnight, when a car does it in 9.",
+      ] },
+      { title: "The 1.5 km/h bus", text: [
+        "All of this comes from timetables that anyone can download. TGSRTC, which runs the city’s buses, publishes its own, and according to the file a typical bus in Hyderabad does 1.5 km/h. You could overtake it on foot, with shopping. It turned out that each stop’s running time had been added on top of the previous stop’s clock, so the minutes piled up the further a bus went. Once I took that back out, all 44,892 trips fell into order at about 20 km/h.",
+        "Then some of the buses started to fly. The file had confused a few stops with places of the same name in other towns, up to 180 km away, so on paper a bus crossing Hyderabad shot out into the districts and back between two stops. There were 495 trips like that. I removed the wrong stops and gave the trips their minutes back.",
+      ] },
+      { title: "Stretching a city without tearing it", text: [
+        "When a far place is quicker to reach than a nearer one in the same direction, a map that obeyed the clock exactly would have to fold over itself. So every place stays in its true direction, and distance is only ever allowed to grow as you move out from the middle. That costs a little accuracy. At 9 am, among places within two hours, the typical one is drawn 3.9% off its travel time and one in ten is out by more than 20%.",
+        "All of it happens in your browser, with no server behind it. Pick a starting point and it finds the quickest way to all 3,208 stops, for every half hour of the day, in about half a second on a laptop.",
       ] },
     ],
-    limits: [
-      "Bus times barely change by hour in the feed, so rush hour trips really take longer than shown.",
-      "It assumes buses run on time and every change works.",
-      "Local MMTS trains are missing. Their last public timetable expired in 2020.",
-    ],
+    fine: "These are timetables, not live buses. TGSRTC’s is from February 2026 and the metro’s from April 2025, and the map assumes every bus is on time and every change works. The bus timetable hardly changes at rush hour, so expect real trips to be slower then. Car times use TomTom’s hourly averages for 2025 and leave out parking and waiting for a cab. MMTS trains are missing, because their last public timetable ran out in 2020.",
   },
   "fossil-record": {
     slug: "fossil-record",
@@ -116,35 +128,41 @@ export const cases: Record<Slug, CaseStudy> = {
     playLabel: "Open the cliff",
     code: "https://github.com/lsuryatej/fossil-record",
     line: "A cliff where every fossil can wake up.",
-    intro: "A computer ran a small planet for 13 of its years. I set two kinds of animal loose, and 30 more evolved from them. 16 of the 32 died out. Pick one and the rock gives way: it is alive behind it, in the world it lived in.",
-    finding: {
-      title: "The dead mostly could not come back",
-      text: "I released 60 of each kind into the last year. Ten simulated minutes later a typical living kind had grown to 126. A typical extinct one had dropped to 49.",
-    },
+    intro: "A computer ran a small planet for 13 of its years. I put two kinds of animal on it, and 30 more evolved from them. By the end 16 of the 32 had died out. They’re all in this cliff. Pick one and the rock gives way, and it’s alive again behind it, in the world it lived in.",
+    odd: [
+      { title: "The ones that noticed most died out", text: "Of the nine kinds with the sharpest senses, eight are extinct. Of the nine with the dullest, eight are still alive." },
+      { title: "One came back and took over", text: "I released 60 of each kind into the planet’s last year. A typical extinct kind had dropped to 49 ten simulated minutes later. Wonder Woman, extinct for years, had grown to 632, more than anything alive." },
+    ],
     made: "One simulated history, not a model of real evolution. A different start would give different animals.",
     sections: [
-      { title: "Nobody drew these animals", text: [
-        "Each one carries 8 genes and a small neural network of 146 weights. Nothing rewards it except living long enough to breed. The width of each fossil is a head count, the rock colours are that age’s climate, and the dark lines are impacts.",
+      { title: "Zeus and Mufasa", text: [
+        "Every kind of animal on the cliff has a Latin name, and a nickname chosen from how it lived. The first two were Zeus, who ate plants, and Mufasa, who hunted. Each animal got 8 genes and a very small brain, a neural network with 146 weights, and nobody told any of them what to do. The ones that lived long enough had young that were slightly different from their parents, and that was enough to get the other 30.",
+        "Zeus is still around at the top of the cliff, with six kinds that split directly from it. Mufasa was gone by the end of year 2.",
       ] },
-      { title: "Waking a world exactly", text: [
-        "I saved eleven whole worlds as bytes: every animal, plant, drop of soil water, and the random number generator. Opening one carries on the original run bit for bit. A test wakes the first and last, runs each for 500 steps and compares every animal with the original.",
+      { title: "Ignorance pays", text: [
+        "Sharp senses sound like a good thing to have. On this planet they mostly belonged to the losers. Line all 32 kinds up by how far they can sense, and eight of the top nine are extinct. At the other end, eight of the bottom nine are still going. Patrick Star has the dullest senses of all and is doing fine. Homer Simpson notices almost nothing, and at one point there were 809 of him.",
+        "Sensing further costs energy here, all day, every day, so that’s my best guess at why. They’re all cousins, so I wouldn’t call it proof.",
+        "Speed didn’t save anyone either. Sonic was the fastest animal the planet ever had and lasted about two years. Master Oogway is the second slowest, there were never more than 103 of him, and ten years on he’s still there.",
       ] },
-      { title: "The one that broke the pattern", text: [
-        "One extinct scavenger, nicknamed Wonder Woman, grew from 60 to 632, far more than anything alive. I tested two reasons. Prey forgetting to be afraid was probably not it: giving them back a little of their early fear changed almost nothing. Being stuck on an island was. Kept to that landmass again, it only reached 85.",
+      { title: "Four years without hunters", text: [
+        "Mufasa left two kinds behind. Hannibal Lecter ate more meat than anything else that ever lived there and didn’t see year 3. Wonder Woman was a scavenger and lasted longer, but from year 6 nothing on the planet could hunt.",
+        "The grazers relaxed. They’re born with a habit of swerving away from danger, and over those years it faded by almost a quarter. Then, in year 10, a plant eater called Anakin gave rise to a kind that had got a taste for meat. That one is Darth Vader. Luke, Leia and Kylo Ren all came from him, hunting was back, and by the end the grazers were as jumpy as before. The names came afterwards. The rest happened by itself.",
       ] },
-      { title: "What killed them", text: [
-        "Of 157,152 recorded deaths, 45% were heat or cold, 31% hunger, 21% old age and only 4% hunters. From year 6 to year 10 no animal alive could hunt, and then a grazing line took it up again.",
+      { title: "Mostly it was the weather", text: [
+        "You might expect hunters to have done most of the killing. Of 157,152 recorded deaths, they caused 4%. Heat and cold took 45% and hunger 31%, and another 21% of the animals simply got old. Bilbo is the only kind that dies of old age more than anything else.",
+      ] },
+      { title: "Bringing them back", text: [
+        "Along the way I saved eleven whole worlds, with every animal, every plant, the water in the soil and even the state of the random numbers. Open one and it carries on from that moment. I checked the first and the last against the original run, and every animal matched. That’s what you’re looking at when a fossil wakes up.",
+        "It also let me ask whether the extinct ones would manage today. I dropped 60 of each kind into the last year and counted them ten simulated minutes later, eight times over. Most of the living kinds had doubled or come close. More than half of the extinct ones had shrunk, and Olaf melted away completely in six tries out of eight.",
+        "Wonder Woman went from 60 to 632, more than anything alive. In the world she was copied from, all 124 of her kind lived on one landmass with 13% of the planet’s land. When I kept the visitors there they only got to 85. As far as I can tell she’d been stuck on an island the whole time.",
       ] },
     ],
     table: {
-      caption: "60 of each kind released into the last age, eight times each, counted ten simulated minutes later",
+      caption: "60 of each kind released into the last year, eight times each, and counted ten simulated minutes later",
       head: ["Released", "Typical count", "Died out"],
       rows: [["16 extinct kinds", "49", "16 of 128"], ["16 living kinds", "126", "0 of 128"]],
     },
-    limits: [
-      "It is one run. Shuffled labels give a gap this large 3.5% of the time.",
-      "The kinds are cousins, so those odds are rough.",
-    ],
+    fine: "This is one planet with one history. I tuned the simulator by hand until hunters and impacts made for a lively record, and picked this run out of several, so it says nothing about real evolution. A gap this big between living and extinct kinds would turn up by chance about 3.5% of the time, and since they’re all cousins, even that number is rough.",
   },
 };
 export const caseOrder: Slug[] = ["mule", "elastic-hyderabad", "fossil-record"];
@@ -178,7 +196,7 @@ export const apps = {
   jot: {
     title: "Jot",
     text: "A scratchpad that does the maths. Press Option+A anywhere and type. It adds up totals, converts units and currency, and runs timers.",
-    detail: "Plain Swift, no dependencies, no tracking, about a 1.3 MB download.",
+    detail: "Plain Swift, no dependencies, no tracking, about a 1.3 MB download.",
     download: "https://github.com/lsuryatej/jot/releases/latest",
     code: "https://github.com/lsuryatej/jot",
   },
@@ -251,12 +269,12 @@ export const more: { group: string; items: Item[] }[] = [
     { title: "marketwatch", text: "Share prices beside the mood of the news about them", tools: "FinBERT, TimescaleDB, FastAPI, Next.js", href: "https://github.com/lsuryatej/marketwatch" },
   ] },
   { group: "Tools for AI agents", items: [
-    { title: "flowstate", text: "A desktop app for Claude Code that keeps track of where you left off. In progress", tools: "Tauri, React, TypeScript", href: "https://github.com/lsuryatej/flowstate" },
+    { title: "flowstate", text: "Claude Code for ADHD brains. It fills the wait while Claude thinks, calls you back when the answer lands, and remembers where you were. In progress", tools: "Tauri, React, TypeScript", href: "https://github.com/lsuryatej/flowstate" },
     { title: "Skill router", text: "Sends a request to the right Claude skill. Merged into an open source collection", tools: "Claude skills, Markdown", href: "https://github.com/sickn33/agentic-awesome-skills/pull/189" },
   ] },
   { group: "Mac tools", items: [
     { title: "Ledge", text: "Volume for each Mac app, in the notch. A fork of boring.notch, in progress", tools: "Swift, Core Audio", href: "https://github.com/lsuryatej/ledge" },
-    { title: "mac-healthkit", text: "Scripts that log a Mac’s health and warn you early", tools: "Bash, launchd", href: "https://github.com/lsuryatej/mac-healthkit" },
+    { title: "mac-healthkit", text: "Remembers months of your Mac’s battery wear, storage, memory and sleep, and sums it up in a verdict you can read in ten seconds", tools: "Bash, launchd", href: "https://github.com/lsuryatej/mac-healthkit" },
   ] },
   { group: "Websites", items: [
     { title: "Brahmi", text: "Website for an Indian clothing brand", tools: "Next.js, TypeScript, Shopify", href: "https://wearbrahmi.com" },

@@ -32,8 +32,7 @@ function Under({ of, look, act }: { of: CaseStudy; look: string; act?: boolean }
         {act && <Actions of={of} />}
       </div>
       <div className="finding">
-        <h3>{of.finding.title}</h3>
-        <p>{of.finding.text}</p>
+        {of.odd.map((o) => <div key={o.title}><h3>{o.title}</h3><p>{o.text}</p></div>)}
         <p className="small">{of.made}</p>
       </div>
     </div>
@@ -113,13 +112,17 @@ export default function Home() {
         <section className="apps" id="apps" aria-labelledby="apps-title">
           <h2 id="apps-title">Mac apps</h2>
           <article className="app-jot">
-            <JotNote />
-            <div>
-              <h3>{apps.jot.title}</h3>
+            <div className="jot-words">
+              <h3><span aria-hidden="true"># </span>{apps.jot.title}</h3>
               <p>{apps.jot.text}</p>
-              <p className="small">{apps.jot.detail}</p>
+              <p className="jot-soft">{apps.jot.detail}</p>
+              <fieldset className="jot-papers">
+                <legend>Paper:</legend>
+                {["Cream", "White", "True dark"].map((name, i) => <label key={name}><input type="radio" name="paper" value={name} defaultChecked={!i} /><span>{name}</span></label>)}
+              </fieldset>
               <p className="actions"><Get href={apps.jot.download}>Download Jot</Get><a href={apps.jot.code}>Code</a></p>
             </div>
+            <JotNote />
           </article>
           <article className="app-cat">
             <div>
