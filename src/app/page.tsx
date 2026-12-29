@@ -13,6 +13,7 @@ import JotNote from "@/components/jot-note";
 import MuleScene from "@/components/mule-scene";
 import Opening from "@/components/opening";
 import Recast from "@/components/recast";
+import Tear from "@/components/tear";
 import { apps, cases, civic, contract, job, market, more, type CaseStudy } from "@/lib/data";
 
 function Actions({ of }: { of: CaseStudy }) {
@@ -41,7 +42,7 @@ function Under({ of, look, act }: { of: CaseStudy; look: string; act?: boolean }
 const Get = ({ href, children }: { href: string; children: React.ReactNode }) => <a className="button" href={href}><Download size={17} aria-hidden />{children}</a>;
 
 export default function Home() {
-  const { mule, "elastic-hyderabad": elastic, "fossil-record": fossil } = cases;
+  const { mule, "elastic-hyderabad": elastic, "fossil-record": fossil, "kal-kya": kal } = cases;
   return (
     <>
       <Nav />
@@ -81,6 +82,12 @@ export default function Home() {
             <p className="lead">{fossil.line}</p>
           </Dig>
           <Under of={fossil} look="fossil" act />
+
+          <Tear play={kal.play}>
+            <h2 id="kal">{kal.title}</h2>
+            <p className="lead">{kal.line}</p>
+          </Tear>
+          <Under of={kal} look="kal" act />
         </div>
 
         <section className="studies" id="studies" aria-labelledby="studies-title">

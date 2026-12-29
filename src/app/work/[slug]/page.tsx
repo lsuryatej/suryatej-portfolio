@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Footer, Nav } from "@/components/chrome";
 import Film from "@/components/film";
 import MuleNote from "@/components/mule-note";
+import { Day } from "@/components/tear";
 import { caseOrder, cases, type Slug } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return c ? { title: c.title, description: c.line } : {};
 }
 
-const theme: Record<Slug, string> = { mule: "mule", "elastic-hyderabad": "elastic", "fossil-record": "fossil" };
+const theme: Record<Slug, string> = { mule: "mule", "elastic-hyderabad": "elastic", "fossil-record": "fossil", "kal-kya": "kal" };
 
 export default async function Work({ params }: Props) {
   const slug = (await params).slug as Slug;
@@ -39,6 +40,7 @@ export default async function Work({ params }: Props) {
           {slug === "mule" && <MuleNote />}
           {slug === "elastic-hyderabad" && <Film src="/media/hyderabad-day-small.mp4" poster="/media/hyderabad-day.jpg" width={900} height={900} clock={[6, 23.5]} label="Hyderabad stretching and shrinking around Charminar from 6 am to 11:30 pm" />}
           {slug === "fossil-record" && <Image src="/media/cliff.webp" alt="A striped cliff with coloured shapes rising through the layers, one for each kind of animal." width={2400} height={1350} priority />}
+          {slug === "kal-kya" && <div><Day play={c.play} /></div>}
         </div>
         <div className="case-text">
           <p className="lead">{c.intro}</p>

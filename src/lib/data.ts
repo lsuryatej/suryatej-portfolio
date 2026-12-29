@@ -10,7 +10,7 @@ export const personal = {
   linkedin: "https://www.linkedin.com/in/suryatej-l/",
 };
 
-export type Slug = "mule" | "elastic-hyderabad" | "fossil-record";
+export type Slug = "mule" | "elastic-hyderabad" | "fossil-record" | "kal-kya";
 
 export interface CaseStudy {
   slug: Slug;
@@ -164,8 +164,53 @@ export const cases: Record<Slug, CaseStudy> = {
     },
     fine: "This is one planet with one history. I tuned the simulator by hand until hunters and impacts made for a lively record, and picked this run out of several, so it says nothing about real evolution. A gap this big between living and extinct kinds would turn up by chance about 3.5% of the time, and since they’re all cousins, even that number is rough.",
   },
+  "kal-kya": {
+    slug: "kal-kya",
+    title: "Kal Kya?",
+    play: "https://lsuryatej.github.io/kal-kya/",
+    playLabel: "Play Kal Kya",
+    code: "https://github.com/lsuryatej/kal-kya",
+    line: "Guess what India was reading on Wikipedia.",
+    intro: "You get a real date and eight Wikipedia pages. Three of them were in India’s top 10 most-read that day, and you have to find them. A small model I trained plays against you, knowing only what was public the night before.",
+    odd: [
+      { title: "India couldn’t stop reading about Google Chrome", text: "On 76 days at the end of 2025, one of the country’s ten most-read pages was the one about Google Chrome. It never once came first." },
+      { title: "Nobody comes back for your birthday", text: "290 times, a page that had once been in the top ten had its birthday or anniversary. It got back in on 7 of them." },
+    ],
+    made: "Real counts from Wikimedia. They say what was read, never why. “Kal” is Hindi for both yesterday and tomorrow, and “kya” means what.",
+    sections: [
+      { title: "Seventy-six days of Google Chrome", text: [
+        "Wikimedia publishes the pages people in India read most, day by day. I went through 481 of those lists, most of them from October 2025 to December 2026. You’d expect films, and you get them. Dhurandhar alone came first on 42 days.",
+        "You also get Google Chrome. It was in the top ten on 76 days at the end of 2025, week after week, and never made it to first place. The lists only say what was read. I don’t know why, and I’d love to.",
+      ] },
+      { title: "Famous until tomorrow", text: [
+        "Most pages don’t stay long. I counted 1,471 separate stays in the top ten, and 711 of them were over after a single day. That’s nearly half.",
+        "I was expecting birthdays to bring people back. They don’t. A page that had once been in the top ten had its birthday or anniversary 290 times, and it broke back in on 7 of them.",
+      ] },
+      { title: "The model that lost to copying", text: [
+        "My first version guessed the whole top ten. It was pointless. Copying the last list out got more than half of it right, and no model I tried clearly beat that. So now only the newcomers count: pages that weren’t in the ten two days earlier.",
+        "Then I turned it into a game, and the model lost at that too. I’d been filling each question with its own favourite wrong guesses, so every trap was one it had already fallen for, and it did worse than picking blind. The wrong answers now come from the same part of the list as the right ones.",
+      ] },
+      { title: "Only what was known the night before", text: [
+        "A day’s list comes out some hours after the day ends. So the night before, the newest list you can have is already two days old, and that’s all the model gets, along with dates anyone could look up, like a film’s release. One of the tests turns every later list upside down and checks that the guess doesn’t change.",
+        "Over 88 days it hadn’t been tuned on, picking any page it liked, it got 0.82 of 3 right a day. Always taking the three pages just outside the ten gets 0.51. It’s a hard thing to guess. Of the pages that broke in, 54% weren’t even in the top fifty two days before.",
+      ] },
+      { title: "A guess it can’t take back", text: [
+        "It’s easy to fool yourself with old days. So the model also saves its three picks for a day that hasn’t started, and the file is never changed after that. The first was for 29 December 2026. It was saved at 1:10 that morning, over four hours before Wikipedia’s count for the day began.",
+      ] },
+    ],
+    table: {
+      caption: "How many of three picks were right on an average day",
+      head: ["Who picks", "Any page", "From the game’s eight"],
+      rows: [
+        ["The model", "0.82", "1.61"],
+        ["The three just outside the ten", "0.51", "1.30"],
+        ["Picking blind", "n/a", "1.12"],
+      ],
+    },
+    fine: "The model doesn’t read the news, so it can see a page climbing but not that somebody will win a match tonight. Release dates are the ones on Wikidata today, and a few may have moved since the night in question. Wikimedia rounds its counts up, and I leave out adult, betting and piracy pages. People who read Wikipedia in India aren’t all of India, and most of the list is English pages.",
+  },
 };
-export const caseOrder: Slug[] = ["mule", "elastic-hyderabad", "fossil-record"];
+export const caseOrder: Slug[] = ["mule", "elastic-hyderabad", "fossil-record", "kal-kya"];
 
 export const job = {
   title: "ML Engineer, Lloyds Technology Centre",
